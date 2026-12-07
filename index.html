@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Home</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <!--
+      Need a visual blank slate?
+      Remove all code in `styles.css`!
+    -->
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body><!DOCTYPE html>
+    <html lang="ru" data-theme="dark">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Айару — Начинающий веб-дизайнер</title>
+      <script src="https://tailwindcss.com"></script>
+      <style>
+        /* СВЕТЛАЯ ТЕМА: чёрный текст на светлом фоне */
+        :root {
+          --bg-main: #f8fafc;
+          --bg-card: #ffffff;
+          --bg-card-hover: #f1f5f9;
+          --bg-pill: #e2e8f0;
+          --text-main: #000000;
+          --text-muted: #1e293b;
+          --border-card: #cbd5e1;
+        }
+    
+        /* ТЁМНАЯ ТЕМА: белый текст на тёмном фоне */
+        html[data-theme="dark"] {
+          --bg-main: #0f172a;
+          --bg-card: #1e293b;
+          --bg-card-hover: #334155;
+          --bg-pill: #1e293b;
+          --text-main: #ffffff;
+          --text-muted: #f1f5f9;
+          --border-card: transparent;
+        }
+    
+        body {
+          background-color: var(--bg-main);
+          color: var(--text-main);
+          transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    
+        .theme-card {
+          background-color: var(--bg-card);
+          color: var(--text-main);
+          border: 1px solid var(--border-card);
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+    
+        .theme-card:hover {
+          background-color: var(--bg-card-hover);
+        }
+    
+        .theme-pill {
+          background-color: var(--bg-pill);
+          color: var(--text-main);
+        }
+    
+        .theme-muted {
+          color: var(--text-muted);
+        }
+      </style>
+    </head>
+    <body>
+    
+      <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+      <header class="fixed top-4 right-4 z-50">
+        <button id="theme-toggle" type="button" onclick="toggleTheme()"
+                class="theme-card flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium shadow-md cursor-pointer">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">Светлая тема</span>
+        </button>
+      </header>
+    
+      <!-- 1. HERO -->
+      <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+        <img src="https://unsplash.com" alt="Фото Айару"
+             class="w-32 h-32 rounded-full object-cover mb-6 border-2 border-amber-500 shadow-lg">
+        <h1 class="text-4xl font-bold mb-2">Айару</h1>
+        <p class="theme-muted text-lg mb-6">Начинающий веб-дизайнер · Уральск</p>
+        <a href="#projects"
+           class="bg-amber-500 text-black px-6 py-3 rounded-lg font-bold hover:bg-amber-400 transition shadow">
+          Смотреть проекты
+        </a>
+      </section>
+    
+      <!-- 2. ОБО МНЕ -->
+      <section class="max-w-2xl mx-auto px-6 py-16">
+        <h2 class="text-2xl font-bold mb-4">Обо мне</h2>
+        <p class="theme-muted leading-relaxed">
+          Привет! Меня зовут Айару, я живу в Уральске и уже 3 месяца занимаюсь веб-разработкой и веб-дизайном. 
+          У меня уже есть свой собственный музыкальный веб-проект musicdream, а сейчас я развиваю навыки адаптивной вёрстки на Tailwind CSS. 
+          Люблю создавать аккуратные, понятные и эстетичные интерфейсы для людей.
+        </p>
+      </section>
+    
+      <!-- 3. НАВЫКИ -->
+      <section class="max-w-2xl mx-auto px-6 pb-16">
+        <h2 class="text-2xl font-bold mb-4">Навыки</h2>
+        <div class="flex flex-wrap gap-3">
+          <span class="theme-pill px-4 py-2 rounded-full">Веб-дизайн</span>
+          <span class="theme-pill px-4 py-2 rounded-full">Tailwind CSS</span>
+          <span class="theme-pill px-4 py-2 rounded-full">HTML5 / CSS3</span>
+          <span class="theme-pill px-4 py-2 rounded-full">v0 / AI-прототипирование</span>
+          <span class="theme-pill px-4 py-2 rounded-full">Адаптивная вёрстка</span>
+        </div>
+      </section>
+    
+      <!-- 4. ПРОЕКТЫ (одинаковая строка классов у всех карточек!) -->
+      <section id="projects" class="max-w-5xl mx-auto px-6 pb-16">
+        <h2 class="text-2xl font-bold mb-6">Проекты</h2>
+        <div class="grid gap-6 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
+    
+          <a href="https://curious-malabi-30b5d1.netlify.app/" target="_blank" rel="noopener noreferrer" class="theme-card rounded-xl p-6 shadow-sm">
+            <h3 class="font-bold mb-2">musicdream — музыкальный веб-сервис ↗</h3>
+            <p class="theme-muted text-sm">Собственный сайт для подбора плейлистов по настроению с плеером, избранным, созданием подборок и сменой темы.</p>
+          </a>
+    
+          <a href="https://curious-malabi-30b5d1.netlify.app/" target="_blank" rel="noopener noreferrer" class="theme-card rounded-xl p-6 shadow-sm">
+            <h3 class="font-bold mb-2">Карточка трека (Макс Корж — Время)</h3>
+            <p class="theme-muted text-sm">Дизайн и вёрстка музыкального плеера с обложкой, тегами настроения и шкалой прогресса на Tailwind CSS.</p>
+          </a>
+    
+          <a href="#projects" class="theme-card rounded-xl p-6 shadow-sm">
+            <h3 class="font-bold mb-2">Сайт-портфолио веб-дизайнера</h3>
+            <p class="theme-muted text-sm">Адаптивная страница-визитка с переключением тёмной/светлой темы, сеткой работ и связью в Telegram.</p>
+          </a>
+    
+        </div>
+      </section>
+    
+      <!-- 5. КОНТАКТЫ -->
+      <footer class="max-w-2xl mx-auto px-6 pb-20 text-center">
+        <h2 class="text-2xl font-bold mb-4">Связаться со мной</h2>
+        <p class="theme-muted mb-4">Открыта к интересным проектам и общению:</p>
+        <a href="https://t.me" target="_blank"
+           class="theme-card inline-block px-6 py-3 rounded-lg underline hover:text-amber-500">
+          Telegram: @Aikoose
+        </a>
+      </footer>
+    
+      <!-- РАБОЧИЙ СКРИПТ ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+      <script>
+        function toggleTheme() {
+          const html = document.documentElement;
+          const icon = document.getElementById('theme-icon');
+          const text = document.getElementById('theme-text');
+          const isDark = html.getAttribute('data-theme') === 'dark';
+    
+          if (isDark) {
+            html.setAttribute('data-theme', 'light');
+            icon.textContent = '🌙';
+            text.textContent = 'Тёмная тема';
+          } else {
+            html.setAttribute('data-theme', 'dark');
+            icon.textContent = '☀️';
+            text.textContent = 'Светлая тема';
+          }
+        }
+      </script>
+    
+    </body>
+    </html>
+    
+    <nav>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/page2.html">Other page</a>
+    </nav>
+    <main>
+      <h1>Home page</h1>
+    </main>
+  </body>
+</html>
